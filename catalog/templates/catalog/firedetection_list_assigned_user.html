@@ -1,0 +1,25 @@
+{% extends "base_generic.html" %}
+
+{% block title %}
+  <title>My Assigned Fire Detections</title>
+{% endblock %}
+
+{% block content %}
+  <h1>My Assigned Fire Detections</h1>
+
+  {% if firedetection_list %}
+    <ul>
+      {% for detection in firedetection_list %}
+        <li class="{% if detection.is_review_overdue %}text-danger{% endif %}">
+          <a href="{{ detection.get_absolute_url }}">
+            {{ detection.latitude }}, {{ detection.longitude }}
+          </a>
+          — deadline: {{ detection.review_deadline }}
+          — status: {{ detection.get_review_status_display }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>There are no fire detections assigned to you for review.</p>
+  {% endif %}
+{% endblock %}

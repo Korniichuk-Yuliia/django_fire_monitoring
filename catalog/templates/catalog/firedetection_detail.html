@@ -1,0 +1,43 @@
+{% extends "base_generic.html" %}
+
+{% block title %}
+  <title>Fire Detection Detail</title>
+{% endblock %}
+
+{% block content %}
+  <h1>Fire Detection Detail</h1>
+
+  <div class="info-banner">
+    Detailed information about a selected satellite-detected active fire
+    or thermal anomaly.
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <p><strong>Coordinates:</strong> {{ firedetection.latitude }}, {{ firedetection.longitude }}</p>
+      <p><strong>Acquisition date:</strong> {{ firedetection.acquisition_date }}</p>
+      <p><strong>Acquisition time:</strong> {{ firedetection.acquisition_time }}</p>
+      <p><strong>Observation period:</strong> {{ firedetection.get_daynight_display }}</p>
+    </div>
+
+    <div class="col-md-6">
+      <p><strong>Brightness temperature:</strong> {{ firedetection.brightness_temperature }} K</p>
+      <p><strong>Fire Radiative Power:</strong> {{ firedetection.frp }} MW</p>
+      <p><strong>Confidence:</strong> {{ firedetection.get_confidence_display }}</p>
+      <p><strong>Review status:</strong> {{ firedetection.get_review_status_display }}</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <p>
+    <strong>Dataset:</strong>
+    <a href="{{ firedetection.dataset.get_absolute_url }}">
+      {{ firedetection.dataset }}
+    </a>
+  </p>
+
+  <p class="text-muted">
+    <strong>ID:</strong> {{ firedetection.id }}
+  </p>
+{% endblock %}

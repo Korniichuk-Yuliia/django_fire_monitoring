@@ -1,0 +1,32 @@
+{% extends "base_generic.html" %}
+
+{% block title %}
+  <title>Extend Review Deadline</title>
+{% endblock %}
+
+{% block content %}
+  <h1>Extend Review Deadline</h1>
+
+  <p>
+    <strong>Fire detection:</strong>
+    {{ detection.latitude }}, {{ detection.longitude }}
+  </p>
+
+  <p>
+    <strong>Assigned analyst:</strong>
+    {{ detection.assigned_analyst }}
+  </p>
+
+  <p {% if detection.is_review_overdue %}class="text-danger"{% endif %}>
+    <strong>Current deadline:</strong>
+    {{ detection.review_deadline }}
+  </p>
+
+  <form action="" method="post">
+    {% csrf_token %}
+    <table>
+      {{ form.as_table }}
+    </table>
+    <input type="submit" value="Submit">
+  </form>
+{% endblock %}

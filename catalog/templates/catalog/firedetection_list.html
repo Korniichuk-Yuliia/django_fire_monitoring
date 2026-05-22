@@ -1,0 +1,40 @@
+{% extends "base_generic.html" %}
+
+{% block title %}
+  <title>Fire Detection List</title>
+{% endblock %}
+
+{% block content %}
+  <h1>Fire Detection List</h1>
+
+  {% if detection_list %}
+    <ul class="data-list">
+      {% for detection in detection_list %}
+        <li>
+          <h5>
+            <a href="{{ detection.get_absolute_url }}">
+              {{ detection.latitude }}, {{ detection.longitude }}
+            </a>
+          </h5>
+
+          <p class="mb-1">
+            <strong>Acquisition:</strong>
+            {{ detection.acquisition_date }} {{ detection.acquisition_time }}
+          </p>
+
+          <p class="mb-1">
+            <strong>FRP:</strong> {{ detection.frp }} MW
+          </p>
+
+          <p class="mb-0 text-muted">
+            <strong>Dataset:</strong> {{ detection.dataset }}
+          </p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="info-banner">
+      There are no fire detections in the database.
+    </div>
+  {% endif %}
+{% endblock %}

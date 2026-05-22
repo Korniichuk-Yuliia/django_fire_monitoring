@@ -1,0 +1,58 @@
+{% extends "base_generic.html" %}
+
+{% block sidebar %}
+  {{ block.super }}
+
+  {% if perms.catalog.change_firedataset or perms.catalog.delete_firedataset %}
+    <hr>
+    <ul class="sidebar-nav">
+      {% if perms.catalog.change_firedataset %}
+        <li>
+          <a href="{% url 'firedataset-update' firedataset.id %}">
+            Update dataset
+          </a>
+        </li>
+      {% endif %}
+
+      {% if not firedataset.firedetection_set.all and perms.catalog.delete_firedataset %}
+        <li>
+          <a href="{% url 'firedataset-delete' firedataset.id %}">
+            Delete dataset
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+  {% endif %}
+{% endblock %}
+
+{% block title %}
+  <title>{{ firedataset.title }} | Fire Dataset</title>
+{% endblock %}
+
+{% block content %}
+  <h1>Dataset: {{ firedataset.title }}</h1>
+
+  <p><strong>Dataset code:</strong> {{ firedataset.dataset_code }}</p>
+  <p><strong>Satellite product:</strong> {{ firedataset.product }}</p>
+  <p><strong>Summary:</strong> {{ firedataset.summary }}</p>
+  <p><strong>Study areas:</strong> {{ firedataset.study_area.all|join:", " }}</p>
+
+  <div style="margin-left:20px;margin-top:20px">
+    <h4>Fire detections in this dataset</h4>
+
+    {% for detection in firedataset.firedetection_set.all %}
+      <hr />
+      <p>
+        <strong>Coordinates:</strong>
+        <a href="{{ detection.get_absolute_url }}">
+          {{ detection.latitude }}, {{ detection.longitude }}
+        </a>
+      </p>
+      <p><strong>Acquisition:</strong> {{ detection.acquisition_date }} {{ detection.acquisition_time }}</p>
+      <p><strong>FRP:</strong> {{ detection.frp }} MW</p>
+      <p><strong>Confidence:</strong> {{ detection.get_confidence_display }}</p>
+    {% empty %}
+      <p>No fire detections are linked to this dataset.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

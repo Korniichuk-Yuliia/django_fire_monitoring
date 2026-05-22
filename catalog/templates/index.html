@@ -1,0 +1,47 @@
+{% extends "base_generic.html" %}
+
+{% block title %}
+  <title>NASA FIRMS Fire Monitoring Home</title>
+{% endblock %}
+
+{% block content %}
+  <h1>NASA FIRMS Fire Monitoring</h1>
+
+  <div class="info-banner">
+    This portal is designed to store, manage and analyze geospatial data on
+    active fires and thermal anomalies detected by NASA FIRMS satellite products.
+  </div>
+
+  <h2>Database summary</h2>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-card-title">Study areas</div>
+      <div class="stat-card-value">{{ num_study_areas }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card-title">Satellite products</div>
+      <div class="stat-card-value">{{ num_satellite_products }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card-title">Fire datasets</div>
+      <div class="stat-card-value">{{ num_fire_datasets }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card-title">Fire detections</div>
+      <div class="stat-card-value">{{ num_fire_detections }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card-title">High-confidence detections</div>
+      <div class="stat-card-value">{{ num_high_confidence_detections }}</div>
+    </div>
+  </div>
+
+  <p class="mt-4 text-muted">
+    You have visited this page {{ num_visits }} time{{ num_visits|pluralize }}.
+  </p>
+{% endblock %}

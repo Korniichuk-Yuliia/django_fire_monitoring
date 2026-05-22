@@ -1,0 +1,33 @@
+{% extends "base_generic.html" %}
+
+{% block title %}
+  <title>Delete Fire Dataset</title>
+{% endblock %}
+
+{% block content %}
+  <h1>Delete Fire Dataset: {{ firedataset }}</h1>
+
+  {% if firedataset.firedetection_set.all %}
+    <p>
+      You cannot delete this dataset until all related fire detections have been deleted:
+    </p>
+
+    <ul>
+      {% for detection in firedataset.firedetection_set.all %}
+        <li>
+          <a href="{{ detection.get_absolute_url }}">
+            {{ detection.latitude }}, {{ detection.longitude }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+
+  {% else %}
+    <p>Are you sure you want to delete this fire dataset?</p>
+
+    <form action="" method="post">
+      {% csrf_token %}
+      <input type="submit" value="Yes, delete.">
+    </form>
+  {% endif %}
+{% endblock %}

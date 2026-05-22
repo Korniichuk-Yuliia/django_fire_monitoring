@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% block title %}
+      <title>NASA FIRMS Fire Monitoring</title>
+    {% endblock %}
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h1 class="site-title">NASA FIRMS Fire Monitoring</h1>
+            <p class="site-subtitle">
+              Web portal for active fire and thermal anomaly data analysis
+            </p>
+          </div>
+
+          <div class="col-md-4 text-md-end">
+            {% if user.is_authenticated %}
+              <span class="user-badge">User: {{ user.get_username }}</span>
+            {% else %}
+              <a class="btn btn-light btn-sm" href="{% url 'login' %}?next={{ request.path }}">
+                Login
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container page-container">
+      <div class="row">
+        <aside class="col-lg-3 col-md-4 mb-4">
+          {% block sidebar %}
+            <div class="sidebar-card">
+              <h5 class="sidebar-title">Navigation</h5>
+
+              <ul class="sidebar-nav">
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'fire-datasets' %}">Fire datasets</a></li>
+                <li><a href="{% url 'fire-detections' %}">Fire detections</a></li>
+
+                {% if user.is_authenticated %}
+                  <li><a href="{% url 'my-assigned-detections' %}">My Assigned Detections</a></li>
+
+                  {% if perms.catalog.can_review_fire_detection %}
+                    <li><a href="{% url 'all-assigned-detections' %}">All Assigned Detections</a></li>
+                  {% endif %}
+
+                  <li>
+                    <form id="logout-form" method="post" action="{% url 'logout' %}">
+                      {% csrf_token %}
+                      <button type="submit" class="logout-link">Logout</button>
+                    </form>
+                  </li>
+                {% endif %}
+              </ul>
+            </div>
+
+            {% if perms.catalog.add_firedataset %}
+              <div class="sidebar-card mt-3">
+                <h5 class="sidebar-title">Data management</h5>
+                <ul class="sidebar-nav">
+                  <li><a href="{% url 'firedataset-create' %}">Create fire dataset</a></li>
+                </ul>
+              </div>
+            {% endif %}
+          {% endblock %}
+        </aside>
+
+        <section class="col-lg-9 col-md-8">
+          <div class="content-card">
+            {% block content %}{% endblock %}
+          </div>
+
+          {% block pagination %}
+            {% if is_paginated %}
+              <nav class="pagination-wrapper">
+                {% if page_obj.has_previous %}
+                  <a class="btn btn-outline-primary btn-sm" href="{{ request.path }}?page={{ page_obj.previous_page_number }}">
+                    Previous
+                  </a>
+                {% endif %}
+
+                <span class="page-current">
+                  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                  <a class="btn btn-outline-primary btn-sm" href="{{ request.path }}?page={{ page_obj.next_page_number }}">
+                    Next
+                  </a>
+                {% endif %}
+              </nav>
+            {% endif %}
+          {% endblock %}
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

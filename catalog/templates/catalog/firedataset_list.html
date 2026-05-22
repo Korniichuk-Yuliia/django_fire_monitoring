@@ -1,0 +1,22 @@
+{% extends "base_generic.html" %}
+
+{% block title %}
+  <title>Fire Dataset List</title>
+{% endblock %}
+
+{% block content %}
+  <h1>Fire Dataset List</h1>
+
+  {% if dataset_list %}
+    <ul>
+      {% for dataset in dataset_list %}
+        <li>
+          <a href="{{ dataset.get_absolute_url }}">{{ dataset.title }}</a>
+          — {{ dataset.product }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>There are no fire datasets in the database.</p>
+  {% endif %}
+{% endblock %}
